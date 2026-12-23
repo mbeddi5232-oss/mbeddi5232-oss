@@ -1,27 +1,24 @@
-# Hi, I'm Mohammed Amine BEDDI
+# Mohammed Amine BEDDI
 
-I'm a 5th-year Telecommunications and Networks engineering student at **ENSA Safi, Morocco**, preparing for my **2027 final-year project (PFE)**. My career goal is to become a **DevOps Engineer**, building on my networking background and growing my practical cloud and infrastructure skills.
+**Looking for a 2027 DevOps or Infrastructure PFE internship in Casablanca or remote.**
 
-I'm looking for a **DevOps / Cloud / Infrastructure PFE internship in Casablanca or remote**.
+I'm a final-year Telecommunications and Networks engineering student at ENSA Safi, Morocco. I use a small FastAPI service to practice releasing software, operating it on Linux and diagnosing failures.
 
-## DevOps projects
+## From release to recovery
 
-- [**DeployFlow CI/CD**](https://github.com/mbeddi5232-oss/deployflow-cicd) — FastAPI service with Docker hardening, GitHub Actions, Trivy image scanning, immutable GHCR images, deployment smoke tests, and documented rollback verification.
-- [**OpsGuard Monitoring**](https://github.com/mbeddi5232-oss/opsguard-monitoring) — Local observability and incident-response lab using Prometheus, Alertmanager, Grafana, cAdvisor, Docker Compose, and a Flask service.
-- [**SandboxOS**](https://github.com/mbeddi5232-oss/sandboxos) — Go-based local Docker control plane for validating reviewed repositories, with workspace lifecycle management and automated checks. This is a trusted-local-project tool, not a hostile-code sandbox.
+| Project | What I tested | Evidence |
+| --- | --- | --- |
+| [**DeployFlow**](https://github.com/mbeddi5232-oss/deployflow-cicd) | GitHub Actions tests the code, scans the Docker image with Trivy and publishes it to GHCR. During a local release drill, a failed smoke test triggered rollback. | [Pipeline](https://github.com/mbeddi5232-oss/deployflow-cicd/actions/runs/51418063745) · [Rollback drill](https://github.com/mbeddi5232-oss/deployflow-cicd/blob/main/docs/progress.md#ubuntu-release-drill) |
+| [**DeployFlow Infrastructure**](https://github.com/mbeddi5232-oss/deployflow-infrastructure) | Ansible configures NGINX over SSH. A second run makes zero changes. Only the proxy publishes a port, bound to localhost. | [Gateway checks](https://github.com/mbeddi5232-oss/deployflow-infrastructure/actions/runs/51421442838) · [Playbook](https://github.com/mbeddi5232-oss/deployflow-infrastructure/blob/main/ansible/site.yml) |
+| [**OpsGuard**](https://github.com/mbeddi5232-oss/opsguard-monitoring) | I tested two failures separately. In one the API stopped. In the other Prometheus lost metrics while the API still returned HTTP 200. Both alerts reached Alertmanager and cleared after recovery. | [Runbook](https://github.com/mbeddi5232-oss/opsguard-monitoring/blob/main/docs/deployflow.md) · [Incident record](https://github.com/mbeddi5232-oss/opsguard-monitoring/blob/main/docs/progress.md#automated-metrics-failure-23-december-2026) |
 
-## What I work with
+**Try the infrastructure lab** with Docker and Python 3.10+ on an x86-64 machine running Linux containers.
 
-**Practiced:** Docker, Docker Compose, Git, GitHub Actions, CI/CD, container security, Prometheus, Grafana, Python, FastAPI, Flask, REST APIs, and Linux fundamentals.
+```sh
+git clone https://github.com/mbeddi5232-oss/deployflow-infrastructure.git
+cd deployflow-infrastructure
+python verify.py --start
+docker compose down
+```
 
-**Academic foundation:** Telecommunications and computer networking.
-
-**Currently learning:** AWS fundamentals, cloud networking and IAM, Terraform, and Kubernetes. These are learning goals—not skills I claim to have mastered.
-
-## How I approach engineering
-
-I value reproducible deployments, least privilege, useful monitoring, honest verification, and clear documentation. I use AI as an assistant and make sure I can explain the systems and decisions in my projects.
-
-**Location:** Morocco · **PFE availability:** 2027 · **Interested in:** DevOps, Cloud Infrastructure, CI/CD, and automation
-
-[GitHub repositories](https://github.com/mbeddi5232-oss?tab=repositories)
+The test checks the network boundary and a full task lifecycle through NGINX. The [separate Terraform exercise](https://github.com/mbeddi5232-oss/deployflow-infrastructure/tree/main/terraform) covers VPC addressing, subnet configuration and route tables using a mocked AWS provider. I'm learning cloud networking and IAM. These labs run locally.
